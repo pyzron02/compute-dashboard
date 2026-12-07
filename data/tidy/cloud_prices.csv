@@ -72185,16 +72185,16 @@ date,source,region,sku,gpu_model,gpus,tier,usd_per_vm_hour,usd_per_gpu_hour
 2026-12-07,azure,australiaeast,Standard_NC96ads_A100_v4,A100,4,reserved_3y,7.905708,1.976427
 2026-12-07,azure,brazilsouth,Standard_ND96ams_A100_v4,A100,8,spot,16.883104,2.110388
 2026-12-07,azure,jioindiacentral,Standard_NC24ads_A100_v4,A100,1,on_demand,5.142,5.142
-2026-12-07,nebius,eu-north1,gpu-h200-sxm,H200,1,spot,1.7,1.7
+2026-12-07,nebius,eu-north1,gpu-h200-sxm,H200,1,spot,1.88,1.88
 2026-12-07,nebius,eu-north1,gpu-h100-sxm,H100,1,spot,1.26,1.26
-2026-12-07,nebius,eu-north2,gpu-h200-sxm,H200,1,spot,2.278,2.278
+2026-12-07,nebius,eu-north2,gpu-h200-sxm,H200,1,spot,2.308,2.308
 2026-12-07,nebius,eu-south1,gpu-rtx6000-a,RTX PRO 6000,1,spot,1.38,1.38
-2026-12-07,nebius,eu-west1,gpu-h200-sxm,H200,1,spot,2.42,2.42
-2026-12-07,nebius,eu-west2,gpu-b300-sxm,B300,1,spot,22.1,22.1
+2026-12-07,nebius,eu-west1,gpu-h200-sxm,H200,1,spot,2.459,2.459
+2026-12-07,nebius,eu-west2,gpu-b300-sxm,B300,1,spot,22.417,22.417
 2026-12-07,nebius,me-west1,gpu-b200-sxm-a,B200,1,spot,2.51,2.51
-2026-12-07,nebius,uk-south1,gpu-b300-sxm,B300,1,spot,8.3,8.3
-2026-12-07,nebius,uk-south2,gpu-rtx6000-a,RTX PRO 6000,1,spot,1.4,1.4
+2026-12-07,nebius,uk-south1,gpu-b300-sxm,B300,1,spot,8.27,8.27
+2026-12-07,nebius,uk-south2,gpu-rtx6000-a,RTX PRO 6000,1,spot,1.692,1.692
 2026-12-07,nebius,us-central1,gpu-h200-sxm,H200,1,spot,2.365,2.365
-2026-12-07,nebius,us-central1,gpu-b200-sxm,B200,1,spot,2.414,2.414
-2026-12-07,nebius,us-central1,gpu-rtx6000,RTX PRO 6000,1,spot,1.79,1.79
+2026-12-07,nebius,us-central1,gpu-b200-sxm,B200,1,spot,2.45,2.45
+2026-12-07,nebius,us-central1,gpu-rtx6000,RTX PRO 6000,1,spot,1.899,1.899
 2026-12-07,nebius,us-north1,gpu-b300-sxm,B300,1,spot,5.5,5.5
