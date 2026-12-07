@@ -70,6 +70,10 @@ date,symbol,close,source
 2025-12-04,APLD,31.14,yahoo
 2025-12-04,NVDA,183.38,yahoo
 2025-12-05,NBIS,98.04,yahoo
+2025-12-05,CRWV,88.3,yahoo
+2025-12-05,IREN,44.71,yahoo
+2025-12-05,APLD,31.22,yahoo
+2025-12-05,NVDA,182.41,yahoo
 2025-12-08,NBIS,100.33,yahoo
 2025-12-09,NBIS,96.41,yahoo
 2025-12-10,NBIS,93.59,yahoo
@@ -320,7 +324,7 @@ date,symbol,close,source
 2026-12-02,NBIS,102.32,yahoo
 2026-12-03,NBIS,114.85,yahoo
 2026-12-04,NBIS,101.65,yahoo
-2025-12-05,CRWV,88.3,yahoo
+2026-12-07,NBIS,94.32,yahoo
 2025-12-08,CRWV,86.24,yahoo
 2025-12-09,CRWV,90.66,yahoo
 2025-12-10,CRWV,88.16,yahoo
@@ -571,7 +575,7 @@ date,symbol,close,source
 2026-12-02,CRWV,52.11,yahoo
 2026-12-03,CRWV,54.62,yahoo
 2026-12-04,CRWV,47.94,yahoo
-2025-12-05,IREN,44.71,yahoo
+2026-12-07,CRWV,45.585,yahoo
 2025-12-08,IREN,46.34,yahoo
 2025-12-09,IREN,46.84,yahoo
 2025-12-10,IREN,43.92,yahoo
@@ -822,7 +826,7 @@ date,symbol,close,source
 2026-12-02,IREN,16.26,yahoo
 2026-12-03,IREN,16.3,yahoo
 2026-12-04,IREN,14.48,yahoo
-2025-12-05,APLD,31.22,yahoo
+2026-12-07,IREN,13.305,yahoo
 2025-12-08,APLD,32.11,yahoo
 2025-12-09,APLD,32.77,yahoo
 2025-12-10,APLD,30.99,yahoo
@@ -1073,7 +1077,7 @@ date,symbol,close,source
 2026-12-02,APLD,15.69,yahoo
 2026-12-03,APLD,16.17,yahoo
 2026-12-04,APLD,14.49,yahoo
-2025-12-05,NVDA,182.41,yahoo
+2026-12-07,APLD,13.575,yahoo
 2025-12-08,NVDA,185.55,yahoo
 2025-12-09,NVDA,184.97,yahoo
 2025-12-10,NVDA,183.78,yahoo
@@ -1324,3 +1328,4 @@ date,symbol,close,source
 2026-12-02,NVDA,151.72,yahoo
 2026-12-03,NVDA,150.57,yahoo
 2026-12-04,NVDA,138.81,yahoo
+2026-12-07,NVDA,129.37,yahoo
