@@ -95,3 +95,21 @@ Google Trends (no public API; terms bar scraping) and Stocktwits sentiment (term
 
 `python -m collectors.markets --dry-run` fetches and parses every source without writing; the
 pull-request workflow runs it so a broken source shows up before merge.
+
+## Trade signals
+
+`collectors/signals.py` and `analysis/signals.py` add six daily reads on the neocloud trade. They show in
+the dashboard's Trade signals section and in `reports/signals.md`, which the daily market update reads.
+
+| Signal | What is collected | Source | Key |
+| --- | --- | --- | --- |
+| Credit stress | High-yield, single-B and CCC spreads; CoreWeave bond quotes | FRED; news quoting TRACE/Tradeweb (`data/manual/credit_quotes.csv`) | none |
+| Positioning | Short interest (twice monthly), short share of volume, 20-day realised volatility, NBIS/CRWV/IREN against NVDA | FINRA; Yahoo closes | none |
+| Second-source rental prices | Vast.ai and RunPod H100/H200/B200/B300 prices beside Nebius spot | Vast.ai, RunPod APIs | `VAST_API_KEY`, `RUNPOD_API_KEY` |
+| Demand | OpenRouter daily tokens (CC BY 4.0); capex sentences from the latest hyperscaler 10-Q/10-K | OpenRouter; SEC EDGAR | `OPENROUTER_API_KEY`; none |
+| Supply chain | TSMC monthly revenue (2025 seed added for year-on-year), Micron revenue and gross margin, Micron/SK hynix/Samsung shares, HBM forecasts | SEC EDGAR; Yahoo; `data/manual/hbm_prices.csv` | none |
+| Offtake deal flow | 8-K items 1.01 (new) and 1.02 (terminated) for CRWV, IREN, APLD, WULF, CIFR, GLXY; Nebius 6-Ks; plus `deals.csv` and `site_events.csv` | SEC EDGAR | none |
+
+Keyed sources skip quietly until their secret exists. No free source exists for CoreWeave CDS, automated
+TRACE bond prices, options implied volatility (free chains bar republishing) or HBM contract prices; the
+stand-ins above are used instead.
