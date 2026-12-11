@@ -1,6 +1,6 @@
 # API keys for the remaining collectors
 
-All four are free. Each key goes into the repo as a GitHub Actions secret, never into code:
+All five are free. Each key goes into the repo as a GitHub Actions secret, never into code:
 open https://github.com/pyzron02/compute-dashboard/settings/secrets/actions, click
 **New repository secret**, and paste the name and value shown below.
 
@@ -43,11 +43,23 @@ Reading the public price catalog is free. If Google asks for a billing account, 
 2. Open **Account → Keys** and copy the API key.
 3. Add secret `VAST_API_KEY`.
 
+Feeds the second-source rental prices in the dashboard's Trade signals (H100, H200, B200, B300 beside Nebius spot).
+
 ## 4. OpenRouter (daily tokens by model) — about 2 minutes
 
 1. Sign up at https://openrouter.ai.
 2. Open **Settings → Keys → Create key**. Set the credit limit to `0`, since the dashboard only reads usage data.
 3. Add secret `OPENROUTER_API_KEY`.
+
+Feeds daily token volumes for the top 50 models (OpenRouter's rankings dataset, CC BY 4.0).
+
+## 5. RunPod (GPU rental prices) — about 2 minutes
+
+1. Sign up at https://www.runpod.io (no credit needed to read prices).
+2. Open **Settings → API Keys → Create API Key** and choose **Read only**.
+3. Add secret `RUNPOD_API_KEY`.
+
+Feeds RunPod secure, community and spot prices, the second marketplace source beside Vast.ai.
 
 ## Check
 

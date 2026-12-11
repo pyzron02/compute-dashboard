@@ -39,7 +39,7 @@
   main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
   h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -.01em; }
   h2 { font-size: 18px; margin: 40px 0 4px; }
-  h2#facts, h2#speculation, h2#perception { font-size: 21px; margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); }
+  h2#signals, h2#facts, h2#speculation, h2#perception { font-size: 21px; margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); }
   h3 { font-size: 15px; margin: 24px 0 2px; }
   .empty { color: var(--quiet); font-size: 13px; padding: 24px 8px; text-align: center; }
   .sub, .note { color: var(--quiet); font-size: 13px; }
@@ -85,7 +85,7 @@
 <main>
   <h1>AI compute prices</h1>
   <div class="sub" id="asof">Loading…</div>
-  <div class="sub">Free public sources, collected daily. <a href="https://github.com/pyzron02/compute-dashboard">Code and raw data</a> · <a href="#thesis">Thesis watch</a> · <a href="#facts">Facts</a> · <a href="#speculation">Speculation</a> · <a href="#perception">Perception</a> · <a href="#sources">Sources</a> · <a href="https://github.com/pyzron02/compute-dashboard/issues?q=label%3Adigest">Weekly digests</a></div>
+  <div class="sub">Free public sources, collected daily. <a href="https://github.com/pyzron02/compute-dashboard">Code and raw data</a> · <a href="#thesis">Thesis watch</a> · <a href="#signals">Trade signals</a> · <a href="#facts">Facts</a> · <a href="#speculation">Speculation</a> · <a href="#perception">Perception</a> · <a href="#sources">Sources</a> · <a href="https://github.com/pyzron02/compute-dashboard/issues?q=label%3Adigest">Weekly digests</a></div>
 
   <div class="tiles" id="tiles"></div>
   <p class="note">Nebius spot price now (median across its regions) and its change over 7 days. The badge compares spot with on-demand: tight means spot is at least 60% of on-demand, loose means under 35%.</p>
@@ -94,6 +94,44 @@
   <div class="sub">Signals that would change the view. Fired means the thesis needs a rethink; watch means it is moving the wrong way.</div>
   <div class="panel scroll"><table id="thesis-table"></table></div>
   <p class="note">The B300 row updates daily from the price data. The others are checked by hand after each Nvidia or Nebius report and logged in <a href="https://github.com/pyzron02/compute-dashboard/blob/main/data/manual/thesis_triggers.csv">thesis_triggers.csv</a>. A GitHub issue opens when any trigger fires.</p>
+
+  <h2 id="signals">Trade signals</h2>
+  <div class="sub">Six daily reads on the neocloud trade: credit, positioning, a second source for rental prices, token demand, the chip supply chain and contract flow. Watch means moving the wrong way.</div>
+  <div class="panel scroll"><table id="signal-summary"></table></div>
+
+  <h3>1. Credit stress</h3>
+  <div class="sub">ICE BofA high-yield spreads (FRED), %. CoreWeave's unsecured notes trade with CCC credits. Below: CoreWeave bond quotes as reported.</div>
+  <div class="panel"><div class="chart short"><canvas id="sig-spreads" aria-label="High-yield, single-B and CCC spreads"></canvas></div></div>
+  <div class="panel scroll"><table id="sig-bonds"></table></div>
+
+  <h3>2. Positioning</h3>
+  <div class="sub">Left: each neocloud's price divided by Nvidia's, indexed to 100. Right: 20-day realised volatility, annualised.</div>
+  <div class="pair">
+    <div class="panel"><div class="chart short"><canvas id="sig-relative" aria-label="Neocloud shares relative to Nvidia"></canvas></div></div>
+    <div class="panel"><div class="chart short"><canvas id="sig-vol" aria-label="Realised volatility"></canvas></div></div>
+  </div>
+  <div class="panel scroll"><table id="sig-positioning"></table></div>
+
+  <h3>3. Second source for rental prices</h3>
+  <div class="sub">Nebius spot beside marketplace prices for the same GPU, $ per GPU-hour.</div>
+  <div class="panel scroll"><table id="sig-second"></table></div>
+  <p class="note" id="sig-second-note"></p>
+
+  <h3>4. Demand: tokens and capex</h3>
+  <div class="sub">OpenRouter tokens per day, top 50 models plus the rest, billions. Source: OpenRouter (openrouter.ai/rankings). Licensed under CC BY 4.0.</div>
+  <div class="panel"><div class="chart short"><canvas id="sig-tokens" aria-label="OpenRouter daily tokens"></canvas></div></div>
+  <p class="note" id="sig-tokens-note"></p>
+  <div class="panel scroll"><table id="sig-capex"></table></div>
+
+  <h3>5. Supply chain: TSMC and memory</h3>
+  <div class="sub">TSMC monthly revenue is charted under Facts. HBM contract prices have no free series, so Micron's margins and memory makers' shares stand in, with forecasts as reported.</div>
+  <div class="panel scroll"><table id="sig-supply"></table></div>
+  <div class="panel scroll"><table id="sig-hbm"></table></div>
+
+  <h3>6. Offtake deal flow</h3>
+  <div class="sub">New and terminated material agreements from SEC 8-Ks (items 1.01 and 1.02) and Nebius 6-Ks, with hand-logged deals and site setbacks. Last 120 days.</div>
+  <div class="panel scroll"><table id="sig-deals"></table></div>
+  <p class="note" id="sig-nofree"></p>
 
   <h2>Scarcity: spot price as a share of on-demand</h2>
   <div class="sub">The closer to 100%, the less idle capacity a provider has for that GPU.</div>
@@ -682,7 +720,7 @@
 
   lineChart('attention', (P.attention || []).map(s => ({ ...s, name: s.name.replace(/"/g, '') })), { yfmt: v => v.toFixed(3) + '%', events: true });
   lineChart('shorts', (P.short_share || []).map(s => ({ name: s.symbol, points: s.points })), { scale: 100, yfmt: v => Math.round(v) + '%', events: true });
-  lineChart('spread', (P.credit_spread || []).map(s => ({ ...s, name: 'HY spread', color: css('--tight') })), { yfmt: v => v.toFixed(2) + '%' });
+  lineChart('spread', (P.credit_spread || []).filter(s => s.name === 'BAMLH0A0HYM2').map(s => ({ ...s, name: 'HY spread', color: css('--tight') })), { yfmt: v => v.toFixed(2) + '%' });
 
   // Narrative quadrant: numbered dots, names listed under the chart.
   const nar = P.narratives || [];
@@ -719,6 +757,76 @@
   document.getElementById('notbuilt-note').innerHTML = 'Not charted, and why: ' +
     (mk.not_built || []).map(n => `<b>${esc(n.chart)}</b>: ${esc(n.why)}`).join(' ');
 
+  // Trade signals
+  const SG = data.signals;
+  if (SG) {
+    const badge = s => `<span class="badge ${s === 'watch' ? 'watch' : s === 'ok' ? 'ok' : 'pending'}">${esc(s)}</span>`;
+    const pp = (v, signed = true) => v == null ? '–' : (signed && v >= 0 ? '+' : '') + Math.round(v * 100) + '%';
+    const bp = v => v == null ? '–' : (v >= 0 ? '+' : '') + v + 'bp';
+    const link = (url, text) => url ? `<a href="${esc(url)}">${esc(text)}</a>` : esc(text);
+    const C = SG.credit, PO = SG.positioning, SS = SG.second_source, TK = SG.tokens, SU = SG.supply, DF = SG.deals;
+    const worst = ['BAMLH0A3HYC', 'BAMLH0A2HYB', 'BAMLH0A0HYM2'].map(id => C.spreads.find(x => x.series === id)).find(Boolean);
+    const lastBond = C.bonds.filter(b => b.yield_pct != null).sort((a, b) => a.date < b.date ? 1 : -1)[0];
+    const neo = PO.rows.filter(r => r.symbol !== 'NVDA');
+    const sumRows = [
+      ['Credit stress', C.status, worst ? `${worst.name} spread ${worst.pct.toFixed(2)}%, ${bp(worst.chg_1m_bp)} over a month` +
+        (lastBond ? `; CoreWeave ${lastBond.instrument} yield ${lastBond.yield_pct}% (${lastBond.date})` : '') : 'No spread data yet.'],
+      ['Positioning', PO.status, neo.map(r => `${r.symbol} ${pp(r.vs_nvda_1m)} vs NVDA over 1m`).join(', ')],
+      ['Second-source rental prices', SS.status, SS.waiting_for.length ? `Waiting for free API key(s): ${SS.waiting_for.join(', ')}.` : 'Vast.ai and RunPod prices collected daily.'],
+      ['Token demand', TK.status, TK.daily.length ? `${TK.avg_7d_billion}B tokens a day on OpenRouter, ${pp(TK.chg_wow)} week on week` : 'Waiting for free API key OPENROUTER_API_KEY.'],
+      ['Supply chain', SU.status, SU.tsmc ? `TSMC ${SU.tsmc.month}: NT$${SU.tsmc.ntd_billion}B, ${pp(SU.tsmc.yoy)} y/y, ${pp(SU.tsmc.mom)} m/m` : 'No TSMC data yet.'],
+      ['Offtake deal flow', DF.status, `Last 30 days: ${DF.new_30d} new, ${DF.lost_30d} terminated or cancelled`],
+    ];
+    document.getElementById('signal-summary').innerHTML = '<tr><th>Signal</th><th>Status</th><th>Latest</th></tr>' +
+      sumRows.map(([n, s, t]) => `<tr><td>${esc(n)}</td><td>${badge(s)}</td><td>${esc(t)}</td></tr>`).join('');
+
+    const spreadColor = { BAMLH0A0HYM2: css('--series-3'), BAMLH0A2HYB: css('--balanced'), BAMLH0A3HYC: css('--tight') };
+    lineChart('sig-spreads', C.spreads.map(x => ({ name: x.name, points: x.points, color: spreadColor[x.series], width: x.series === 'BAMLH0A3HYC' ? 2.5 : 1.5 })),
+      { yfmt: v => v.toFixed(1) + '%', events: true });
+    document.getElementById('sig-bonds').innerHTML = '<tr><th>CoreWeave note</th><th>Date</th><th class="num">Price</th><th class="num">Yield</th><th class="num">Spread</th><th>Source</th></tr>' +
+      C.bonds.map(b => `<tr><td>${esc(b.instrument)}</td><td>${esc(b.date)}</td><td class="num">${b.price ?? '–'}</td>
+        <td class="num">${b.yield_pct == null ? '–' : b.yield_pct + '%'}</td><td class="num">${b.spread_bp == null ? '–' : b.spread_bp + 'bp'}</td><td>${link(b.url, b.basis)}</td></tr>`).join('');
+
+    lineChart('sig-relative', PO.relative, { yfmt: v => Math.round(v), events: true });
+    lineChart('sig-vol', PO.vol, { scale: 100, yfmt: v => Math.round(v) + '%' });
+    document.getElementById('sig-positioning').innerHTML =
+      '<tr><th>Stock</th><th class="num">Close</th><th class="num">vs NVDA 1w</th><th class="num">1m</th><th class="num">3m</th><th class="num">Realised vol 20d</th><th class="num">Short share of volume 5d</th><th>Short interest</th></tr>' +
+      PO.rows.map(r => `<tr><td>${esc(r.symbol)}</td><td class="num">${money(r.close)}</td><td class="num">${pp(r.vs_nvda_1w)}</td><td class="num">${pp(r.vs_nvda_1m)}</td>
+        <td class="num">${pp(r.vs_nvda_3m)}</td><td class="num">${pp(r.vol_20d, false)}</td><td class="num">${pp(r.short_volume_share_5d, false)}</td>
+        <td>${r.short_interest ? `${(r.short_interest.shares / 1e6).toFixed(1)}M shares on ${esc(r.short_interest.settlement_date)}, ${r.short_interest.days_to_cover.toFixed(1)} days to cover, ${r.short_interest.change_pct >= 0 ? '+' : ''}${r.short_interest.change_pct.toFixed(1)}%` : '–'}</td></tr>`).join('');
+
+    const cell = v => v ? `${money(v.usd)}<span class="sub"> · ${v.offers}</span>` : '–';
+    document.getElementById('sig-second').innerHTML =
+      '<tr><th>GPU</th><th class="num">Nebius spot</th><th class="num">Nebius on-demand</th><th class="num">Vast.ai on-demand</th><th class="num">Vast.ai interruptible</th><th class="num">RunPod secure</th><th class="num">RunPod spot</th></tr>' +
+      SS.rows.map(r => `<tr><td>${esc(r.gpu)}</td><td class="num">${money(r.nebius_spot)}</td><td class="num">${money(r.nebius_on_demand)}</td>
+        <td class="num">${cell(r.vastai_on_demand)}</td><td class="num">${cell(r.vastai_spot)}</td><td class="num">${cell(r.runpod_on_demand)}</td><td class="num">${cell(r.runpod_spot)}</td></tr>`).join('');
+    document.getElementById('sig-second-note').textContent = (SS.waiting_for.length ? `Marketplace columns fill once the free key(s) ${SS.waiting_for.join(' and ')} are added (docs/API_KEYS.md). ` : '') +
+      'Vast.ai figures are medians of verified, rentable offers; the small number is how many offers or SKUs. Nebius spot is the latest day\'s median across regions.';
+
+    lineChart('sig-tokens', TK.daily.length ? [{ name: 'Tokens per day (B)', points: TK.daily, color: css('--accent'), width: 2 }] : [],
+      { yfmt: v => Math.round(v) + 'B', empty: 'Waiting for the free OpenRouter key (OPENROUTER_API_KEY).' });
+    document.getElementById('sig-tokens-note').textContent = TK.daily.length
+      ? `As of ${TK.as_of}. Top models on ${TK.date}: ` + TK.top.map(x => `${x.model} ${pp(x.share, false)}`).join(', ') + '. Token counts use each provider\'s tokenizer.' : '';
+    document.getElementById('sig-capex').innerHTML = '<tr><th>Company</th><th>Latest quarter</th><th class="num">Capex</th><th class="num">y/y</th><th>What the latest filing says</th></tr>' +
+      SG.capex.map(r => `<tr><td>${esc(r.ticker)}</td><td>${esc(r.latest_quarter || '–')}</td><td class="num">${r.capex_b == null ? '–' : '$' + r.capex_b + 'B'}</td><td class="num">${pp(r.yoy)}</td>
+        <td>${r.sentences.length ? r.sentences.map(t => '“' + esc(t) + '”').join('<br>') + ` ${link(r.url, r.form + ', filed ' + r.filed)}` : '<span class="sub">Collected from the next 10-Q or 10-K.</span>'}</td></tr>`).join('');
+
+    const supRows = [];
+    if (SU.tsmc) supRows.push(['TSMC revenue ' + SU.tsmc.month, `NT$${SU.tsmc.ntd_billion}B`, `${pp(SU.tsmc.mom)} m/m, ${pp(SU.tsmc.yoy)} y/y`, link(SU.tsmc.url, 'Filing')]);
+    SU.micron.slice(-4).forEach(m => supRows.push(['Micron quarter to ' + m.period_end, `$${m.revenue_b}B revenue`, `gross margin ${pp(m.gross_margin, false)}`, 'SEC XBRL']));
+    SU.memory_stocks.forEach(m => supRows.push([`${m.name} (${m.symbol})`, m.close.toLocaleString('en-US'), `${pp(m.chg_1m)} over a month`, 'Yahoo Finance close']));
+    document.getElementById('sig-supply').innerHTML = '<tr><th>Series</th><th class="num">Latest</th><th>Change</th><th>Source</th></tr>' +
+      (supRows.length ? supRows.map(r => `<tr><td>${esc(r[0])}</td><td class="num">${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3]}</td></tr>`).join('') : `<tr><td colspan="4" class="empty">${pending}</td></tr>`);
+    document.getElementById('sig-hbm').innerHTML = '<tr><th>Reported</th><th>Forecaster</th><th>HBM forecast</th><th>For</th><th>Note</th></tr>' +
+      SU.hbm.map(h => `<tr><td>${esc(h.date)}</td><td>${link(h.url, h.source)}</td><td>${esc(h.item)}: ${esc(h.value)} ${esc(h.unit)}</td><td>${esc(h.period)}</td><td>${esc(h.note)}</td></tr>`).join('');
+
+    const kindClass = k => ({ 'new agreement': 'ok', terminated: 'fired', cancelled: 'fired', delayed: 'watch', 'at risk': 'watch' }[k] || 'pending');
+    document.getElementById('sig-deals').innerHTML = '<tr><th>Date</th><th>Company</th><th>What</th><th>Counterparties</th><th>Detail</th><th>Source</th></tr>' +
+      DF.feed.map(r => `<tr><td style="white-space:nowrap">${esc(r.date)}</td><td>${esc(r.company)}</td><td><span class="badge ${kindClass(r.kind)}" style="white-space:nowrap">${esc(r.kind)}</span></td>
+        <td>${esc(r.counterparties || '–')}</td><td>${esc(r.detail)}</td><td>${link(r.url, r.source)}</td></tr>`).join('');
+    document.getElementById('sig-nofree').innerHTML = 'No free source, and what stands in: ' +
+      SG.no_free_source.map(n => `<b>${esc(n.signal)}</b>: ${esc(n.instead)}`).join(' ');
+  }
   }
 
   // Data health

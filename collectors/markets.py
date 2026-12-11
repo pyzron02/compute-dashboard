@@ -10,7 +10,7 @@ Sources and outputs:
       (CRWV, APLD, IREN): debt, cash, deferred revenue, interest expense, operating income
   SEC EDGAR TSMC 6-K monthly revenue reports (no key) -> data/tidy/tsmc_revenue.csv
   FRED fredgraph CSV (no key)            -> data/tidy/credit_spread.csv
-      ICE BofA US High Yield option-adjusted spread (BAMLH0A0HYM2)
+      ICE BofA US High Yield option-adjusted spreads: index, single-B, CCC & lower
   FINRA Reg SHO daily short volume (no key) -> data/tidy/short_volume.csv
   GDELT DOC 2.0 timeline (no key; covers a rolling 3 months, so history is kept by appending) -> data/tidy/news_attention.csv
   Yahoo Finance chart endpoint (no key)  -> data/tidy/stock_prices.csv (shown only as an index)
@@ -45,6 +45,10 @@ WEB_UA = "compute-dashboard/1.0 (+https://github.com/pyzron02/compute-dashboard)
 HYPERSCALERS = ["MSFT", "GOOGL", "AMZN", "META", "ORCL"]
 NEOCLOUDS = ["CRWV", "APLD", "IREN"]
 BASKET = ["NBIS", "CRWV", "IREN", "APLD", "NVDA"]
+# Memory makers, as a market read on HBM pricing (no free HBM price series exists).
+MEMORY = ["MU", "000660.KS", "005930.KS"]
+# ICE BofA US high-yield OAS: whole index, single-B and CCC & lower (where CoreWeave-like credits trade).
+FRED_SERIES = ["BAMLH0A0HYM2", "BAMLH0A2HYB", "BAMLH0A3HYC"]
 
 # Metric -> XBRL concepts tried in order (companies tag the same line differently).
 CONCEPTS = {
@@ -59,10 +63,13 @@ CONCEPTS = {
     "deferred_revenue_noncurrent": ["ContractWithCustomerLiabilityNoncurrent"],
     "interest_expense": ["InterestExpense", "InterestExpenseNonoperating", "InterestExpenseDebt"],
     "operating_income": ["OperatingIncomeLoss"],
+    "revenue": ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues"],
+    "gross_profit": ["GrossProfit"],
 }
-FLOW = {"capex", "interest_expense", "operating_income"}   # duration items; the rest are balances
+FLOW = {"capex", "interest_expense", "operating_income", "revenue", "gross_profit"}   # duration items; the rest are balances
 METRICS = {t: ["capex"] for t in HYPERSCALERS}
-METRICS.update({t: list(CONCEPTS) for t in NEOCLOUDS})
+METRICS.update({t: [m for m in CONCEPTS if m not in ("revenue", "gross_profit")] for t in NEOCLOUDS})
+METRICS["MU"] = ["revenue", "gross_profit"]   # Micron margins: the free proxy for HBM pricing
 
 SEC_FIELDS = ["ticker", "metric", "concept", "period_end", "usd", "form", "filed"]
 TSMC_FIELDS = ["month", "ntd_million", "filed", "url"]
@@ -244,9 +251,13 @@ def parse_fred(text, series):
     return rows
 
 
-def collect_fred(data_dir, dry_run=False, series="BAMLH0A0HYM2"):
+def collect_fred(data_dir, dry_run=False, series=FRED_SERIES):
     start = (dt.date.today() - dt.timedelta(days=730)).isoformat()
-    rows = parse_fred(fetch(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}"), series)
+    rows = []
+    for i, s in enumerate(series):
+        if i:
+            time.sleep(1)
+        rows += parse_fred(fetch(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}&cosd={start}"), s)
     print(f"fred: {len(rows)} rows")
     if not rows:
         raise RuntimeError("no FRED rows")
@@ -351,7 +362,7 @@ def parse_yahoo(payload, symbol, since):
 def collect_prices(data_dir, dry_run=False):
     since = (dt.date.today() - dt.timedelta(days=400)).isoformat()
     rows, missing = [], []
-    for s in BASKET:
+    for s in BASKET + MEMORY:
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?range=1y&interval=1d"
         got = parse_yahoo(json.loads(fetch(url)), s, since)
         (rows.extend(got) if got else missing.append(s))

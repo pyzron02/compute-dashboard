@@ -9,6 +9,8 @@ from collections import defaultdict
 
 from analysis.report import read_csv
 
+BASKET_SYMBOLS = {"NBIS", "CRWV", "IREN", "APLD", "NVDA"}
+
 def _f(x):
     try:
         return float(x)
@@ -100,13 +102,14 @@ def latest_close(prices, symbol):
 
 def basket(prices, start_days=180):
     """Each stock indexed to 100 at the first common date in the window, plus an equal-weight neocloud basket."""
+    prices = [r for r in prices if r["symbol"] in BASKET_SYMBOLS]
     if not prices:
         return {"start": None, "series": []}
     end = max(r["date"] for r in prices)
     start = (dt.date.fromisoformat(end) - dt.timedelta(days=start_days)).isoformat()
     by = defaultdict(dict)
     for r in prices:
-        if r["date"] >= start:
+        if r["date"] >= start and r["symbol"] in BASKET_SYMBOLS:
             by[r["symbol"]][r["date"]] = float(r["close"])
     common = sorted(set.intersection(*(set(v) for v in by.values()))) if by else []
     if not common:
@@ -148,6 +151,7 @@ def build_markets(data_dir, scarcity):
     t, m = data_dir / "tidy", data_dir / "manual"
     sec = read_csv(t / "sec_quarterly.csv")
     prices = read_csv(t / "stock_prices.csv")
+    basket_prices = [r for r in prices if r["symbol"] in BASKET_SYMBOLS]
     scorecard, revisions = guidance(read_csv(m / "guidance.csv"))
     targets = read_csv(m / "analyst_targets.csv")
     for r in targets:
@@ -174,7 +178,7 @@ def build_markets(data_dir, scarcity):
                               for r in read_csv(m / "implied_moves.csv")],
         },
         "perception": {
-            "basket": basket(prices),
+            "basket": basket(basket_prices),
             "b300_ratio": b300,
             "deal_points": [[d["date"], float(d["usd_m_per_mw_year"])] for d in deals
                             if d["neocloud"] in ("Nebius", "CoreWeave", "IREN")],
