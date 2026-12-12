@@ -1,6 +1,6 @@
 # Trade signals
 
-Generated 2026-12-11 23:35 UTC from `data/`. Status: ok, watch (moving the wrong way) or pending (no data yet). Sources at the end.
+Generated 2026-12-12 22:15 UTC from `data/`. Status: ok, watch (moving the wrong way) or pending (no data yet). Sources at the end.
 
 ## 1. Credit stress: watch
 
@@ -23,8 +23,8 @@ CoreWeave bonds, last logged quote:
 
 | Stock | Close | vs NVDA 1w | vs NVDA 1m | vs NVDA 3m | 20d realised vol | Short share of volume (5d) | Short interest (days to cover, change) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NBIS | $84.29 | -9% | -19% | -21% | 149% | 45% | 55.6M on 2026-11-30 (1.7d, +1.7%) |
-| CRWV | $40.75 | -7% | -6% | -13% | 131% | 53% | 97.6M on 2026-11-30 (1.5d, +11.5%) |
+| NBIS | $84.29 | -9% | -19% | -21% | 149% | 46% | 55.6M on 2026-11-30 (1.7d, +1.7%) |
+| CRWV | $40.75 | -7% | -6% | -13% | 131% | 51% | 97.6M on 2026-11-30 (1.5d, +11.5%) |
 | IREN | $12.06 | -9% | -16% | -31% | 150% | 40% | 129.1M on 2026-11-30 (1.4d, +12.1%) |
 | NVDA | $127.53 | – | – | – | 126% | 30% | 333.7M on 2026-11-30 (1.0d, +9.3%) |
 
@@ -34,9 +34,9 @@ Waiting for the free key(s) VAST_API_KEY, RUNPOD_API_KEY (docs/API_KEYS.md).
 
 | GPU | Nebius spot | Nebius on-demand | Vast.ai on-demand | Vast.ai interruptible | RunPod secure | RunPod spot |
 | --- | --- | --- | --- | --- | --- | --- |
-| B300 | $6.88 | $9.50 | – | – | – | – |
-| B200 | $5.64 | $8.50 | – | – | – | – |
-| H200 | $2.53 | $5.40 | – | – | – | – |
+| B300 | $5.47 | $9.50 | – | – | – | – |
+| B200 | $4.06 | $8.50 | – | – | – | – |
+| H200 | $2.37 | $5.40 | – | – | – | – |
 | H100 | $2.00 | $4.50 | – | – | – | – |
 
 ## 4. Demand: pending
