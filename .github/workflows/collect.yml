@@ -44,17 +44,29 @@ jobs:
         if: github.event_name != 'push'
         continue-on-error: true
         run: python -m collectors.nebius
-      - name: Market and funding series (SEC, TSMC, FRED, FINRA, GDELT, Stooq)
+      - name: Market and funding series (SEC, TSMC, FRED, FINRA, GDELT, Yahoo)
         id: markets
         if: github.event_name != 'push'
         continue-on-error: true
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python -m collectors.markets
+      # Keyed sources (Vast.ai, RunPod, OpenRouter) skip quietly until their secret exists.
+      - name: Trade signals (FINRA short interest, Vast.ai, RunPod, OpenRouter, SEC capex text and deal filings)
+        id: signals
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          VAST_API_KEY: ${{ secrets.VAST_API_KEY }}
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -m collectors.signals
       - name: Build report and dashboard data
         if: github.event_name != 'push'
         run: |
           python -m analysis.report
+          python -m analysis.signals
           python -m analysis.build_site
       - name: Commit new data
         if: github.event_name != 'push'
@@ -81,7 +93,7 @@ jobs:
           fi
       # Collectors may fail without blocking each other, but the run still goes red.
       - name: Fail if any collector failed
-        if: steps.azure.outcome == 'failure' || steps.nebius.outcome == 'failure' || steps.markets.outcome == 'failure'
+        if: steps.azure.outcome == 'failure' || steps.nebius.outcome == 'failure' || steps.markets.outcome == 'failure' || steps.signals.outcome == 'failure'
         run: exit 1
 
   # Publishes site/ to GitHub Pages. Needs Settings > Pages > Source set to "GitHub Actions".

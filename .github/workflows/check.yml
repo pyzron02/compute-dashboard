@@ -18,7 +18,9 @@ jobs:
       - name: Test
         run: python -m unittest -v
       - name: Build dashboard data from committed data
-        run: python -m analysis.build_site --out /tmp/data.json
+        run: |
+          python -m analysis.build_site --out /tmp/data.json
+          python -m analysis.signals --out /tmp/signals.md
 
   # Fetches and parses every market source without writing, so a broken source shows up
   # before merge. Kept separate so a source outage doesn't block the tests above.
@@ -33,3 +35,7 @@ jobs:
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python -m collectors.markets --dry-run
+      - name: Fetch trade-signal sources (dry run)
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m collectors.signals --dry-run
