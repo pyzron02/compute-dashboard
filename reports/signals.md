@@ -1,6 +1,6 @@
 # Trade signals
 
-Generated 2026-12-12 22:15 UTC from `data/`. Status: ok, watch (moving the wrong way) or pending (no data yet). Sources at the end.
+Generated 2026-12-13 21:43 UTC from `data/`. Status: ok, watch (moving the wrong way) or pending (no data yet). Sources at the end.
 
 ## 1. Credit stress: watch
 
@@ -34,10 +34,10 @@ Waiting for the free key(s) VAST_API_KEY, RUNPOD_API_KEY (docs/API_KEYS.md).
 
 | GPU | Nebius spot | Nebius on-demand | Vast.ai on-demand | Vast.ai interruptible | RunPod secure | RunPod spot |
 | --- | --- | --- | --- | --- | --- | --- |
-| B300 | $5.47 | $9.50 | – | – | – | – |
-| B200 | $4.06 | $8.50 | – | – | – | – |
-| H200 | $2.37 | $5.40 | – | – | – | – |
-| H100 | $2.00 | $4.50 | – | – | – | – |
+| B300 | $5.29 | $9.50 | – | – | – | – |
+| B200 | $3.67 | $8.50 | – | – | – | – |
+| H200 | $1.86 | $5.40 | – | – | – | – |
+| H100 | $1.27 | $4.50 | – | – | – | – |
 
 ## 4. Demand: pending
 
@@ -64,7 +64,7 @@ Hyperscaler capex, latest quarter and what the latest filing says:
 
 ## 6. Offtake deal flow: ok
 
-Last 30 days: 2 new agreement(s), 0 terminated or cancelled.
+Last 30 days: 1 new agreement(s), 0 terminated or cancelled.
 
 | Date | Company | What | Counterparties | Source |
 | --- | --- | --- | --- | --- |
