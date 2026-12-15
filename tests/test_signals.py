@@ -44,6 +44,9 @@ class SignalCollectors(unittest.TestCase):
                 "Capital expenditures were $10 billion last year. "
                 "See Risk Factors: capital expenditures will increase and that is a forward-looking statements matter.")
         self.assertEqual(col.capex_sentences(text), ["We expect capital expenditures to increase sequentially as we invest in AI infrastructure."])
+        boiler = ("These proceeds will be used for general corporate purposes, including capital expenditures to scale AI infrastructure. "
+                  "These increases were partially offset by $85.82 billion of capital expenditures, which we expect to continue.")
+        self.assertEqual(col.capex_sentences(boiler), [])
 
     def test_deal_kind_and_snippet(self):
         self.assertEqual(col.deal_kind("8-K", "1.01,9.01"), "new agreement")
@@ -52,6 +55,8 @@ class SignalCollectors(unittest.TestCase):
         names, snip = col.deal_snippet("On Dec 1 the Company entered into a master services agreement with Microsoft Corporation for GPU capacity. NVIDIA also.")
         self.assertEqual(names, ["Microsoft", "Nvidia"])
         self.assertIn("master services agreement", snip)
+        names, _ = col.deal_snippet("CoreWeave entered into an agreement with Meta.", "CRWV")
+        self.assertEqual(names, ["Meta"])
 
 
 class SignalAnalysis(unittest.TestCase):

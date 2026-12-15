@@ -809,7 +809,7 @@
       ? `As of ${TK.as_of}. Top models on ${TK.date}: ` + TK.top.map(x => `${x.model} ${pp(x.share, false)}`).join(', ') + '. Token counts use each provider\'s tokenizer.' : '';
     document.getElementById('sig-capex').innerHTML = '<tr><th>Company</th><th>Latest quarter</th><th class="num">Capex</th><th class="num">y/y</th><th>What the latest filing says</th></tr>' +
       SG.capex.map(r => `<tr><td>${esc(r.ticker)}</td><td>${esc(r.latest_quarter || '–')}</td><td class="num">${r.capex_b == null ? '–' : '$' + r.capex_b + 'B'}</td><td class="num">${pp(r.yoy)}</td>
-        <td>${r.sentences.length ? r.sentences.map(t => '“' + esc(t) + '”').join('<br>') + ` ${link(r.url, r.form + ', filed ' + r.filed)}` : '<span class="sub">Collected from the next 10-Q or 10-K.</span>'}</td></tr>`).join('');
+        <td>${r.sentences.length ? r.sentences.map(t => '“' + esc(t) + '”').join('<br>') + ` ${link(r.url, r.form + ', filed ' + r.filed)}` : '<span class="sub">No outlook sentence on capex in the latest 10-Q or 10-K.</span>'}</td></tr>`).join('');
 
     const supRows = [];
     if (SU.tsmc) supRows.push(['TSMC revenue ' + SU.tsmc.month, `NT$${SU.tsmc.ntd_billion}B`, `${pp(SU.tsmc.mom)} m/m, ${pp(SU.tsmc.yoy)} y/y`, link(SU.tsmc.url, 'Filing')]);

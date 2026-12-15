@@ -16,6 +16,7 @@ from pathlib import Path
 
 from analysis.markets import tsmc
 from analysis.report import read_csv
+from collectors.signals import SELF_NAMES, is_capex_outlook
 
 SPREAD_NAMES = {"BAMLH0A0HYM2": "US high yield", "BAMLH0A2HYB": "Single-B", "BAMLH0A3HYC": "CCC and lower"}
 NEOCLOUDS = ["NBIS", "CRWV", "IREN"]
@@ -218,7 +219,8 @@ def tokens(rows):
 
 def capex_commentary(rows, sec):
     latest = {}
-    for r in sorted(rows, key=lambda r: r["filed"]):
+    # Re-check stored sentences so a tighter filter also cleans what earlier runs saved.
+    for r in sorted((r for r in rows if is_capex_outlook(r["sentence"])), key=lambda r: r["filed"]):
         latest.setdefault(r["ticker"], {})
         if latest[r["ticker"]].get("filed") != r["filed"]:
             latest[r["ticker"]] = {"filed": r["filed"], "form": r["form"], "period": r["period"], "url": r["url"], "sentences": []}
@@ -272,7 +274,8 @@ def supply(tsmc_rows, tsmc_seed, sec, prices, hbm):
 def deal_flow(filings, deals, sites, days=120, today=None):
     today = today or dt.date.today()
     since = (today - dt.timedelta(days=days)).isoformat()
-    feed = [{"date": f["filed"], "company": f["ticker"], "kind": f["kind"], "counterparties": f["counterparties"],
+    own = lambda f: "; ".join(n for n in f["counterparties"].split("; ") if n and n != SELF_NAMES.get(f["ticker"]))
+    feed = [{"date": f["filed"], "company": f["ticker"], "kind": f["kind"], "counterparties": own(f),
              "detail": f["snippet"], "source": f"SEC {f['form']}" + (f" item {f['items']}" if f["items"] else ""), "url": f["url"]}
             for f in filings if f["filed"] >= since]
     feed += [{"date": d["date"], "company": d["neocloud"], "kind": "new agreement", "counterparties": d["counterparty"],

@@ -241,16 +241,24 @@ def plain_text(doc):
     return re.sub(r"\s+", " ", html.unescape(doc)).strip()
 
 
-FORWARD = re.compile(r"\b(expect|anticipate|plan|intend|will|continue to|increase|guid)", re.I)
+FORWARD = re.compile(r"\b(expect|anticipate|plan to|intend|outlook|guidance|next (?:fiscal )?year|20\d\d)", re.I)
+# Financing and liquidity boilerplate that mentions capex without saying anything about it.
+BOILERPLATE = re.compile(r"forward-looking statements|risk factors|Item \d|proceeds|general corporate purposes|"
+                         r"sufficient to (?:meet|fund)|partially offset|working capital|repurchases|dividends", re.I)
+
+
+def is_capex_outlook(s):
+    """A sentence that says where capital expenditures are heading, not one that only mentions them."""
+    return (bool(re.search(r"capital expenditure", s, re.I)) and bool(FORWARD.search(s))
+            and bool(re.search(r"\b(expect|anticipate|plan|intend|outlook|guidance)", s, re.I))
+            and not BOILERPLATE.search(s) and 60 <= len(s) <= 600)
 
 
 def capex_sentences(text, limit=3):
-    """Forward-looking sentences about capital expenditures, longest-signal first, deduplicated."""
+    """Forward-looking sentences about capital expenditures, in filing order, deduplicated."""
     out, seen = [], set()
     for s in re.split(r"(?<=[.;])\s+(?=[A-Z])", text):
-        if not re.search(r"capital expenditure", s, re.I) or not FORWARD.search(s) or not 60 <= len(s) <= 600:
-            continue
-        if re.search(r"forward-looking statements|risk factors|Item \d", s, re.I):
+        if not is_capex_outlook(s):
             continue
         norm = re.sub(r"\W+", " ", s.lower())[:120]
         if norm in seen:
@@ -284,7 +292,10 @@ def _stored(path, col):
 
 def collect_capex_text(data_dir, dry_run=False):
     path = data_dir / "tidy" / "capex_commentary.csv"
-    have = _stored(path, "url")
+    have = set()   # filings that already gave an outlook sentence; others are read again
+    if path.exists():
+        with path.open(newline="") as f:
+            have = {r["url"] for r in csv.DictReader(f) if is_capex_outlook(r["sentence"])}
     ciks = cik_map(json.loads(fetch("https://www.sec.gov/files/company_tickers.json", SEC_UA)))
     rows = []
     for t in HYPERSCALERS:
@@ -313,10 +324,13 @@ def deal_kind(form, items):
     return "foreign filer report" if form.startswith("6-K") else ""
 
 
-def deal_snippet(text):
-    """Counterparties named in the filing and the first sentence that describes the agreement."""
+SELF_NAMES = {"CRWV": "CoreWeave", "NBIS": "Nebius"}
+
+
+def deal_snippet(text, ticker=None):
+    """Counterparties named in the filing (not the filer itself) and the first sentence that describes the agreement."""
     names = sorted({("Nvidia" if c == "NVIDIA" else "Alphabet" if c == "Google" else c)
-                    for c in COUNTERPARTIES if re.search(rf"\b{re.escape(c)}\b", text)})
+                    for c in COUNTERPARTIES if re.search(rf"\b{re.escape(c)}\b", text)} - {SELF_NAMES.get(ticker)})
     m = re.search(r"[^.]{0,200}\b(agreement|contract|order form|master services|terminat)[^.]{0,300}\.", text, re.I)
     return names, (m.group(0).strip()[:400] if m else "")
 
@@ -341,7 +355,7 @@ def collect_deals(data_dir, dry_run=False, days=180):
             url = filing_url(ciks[t], f["acc"], f["doc"])
             if url in have:
                 continue
-            names, snip = deal_snippet(plain_text(fetch(url, SEC_UA)))
+            names, snip = deal_snippet(plain_text(fetch(url, SEC_UA)), t)
             if kind == "foreign filer report" and not re.search(r"agreement|contract|customer", snip, re.I):
                 continue   # 6-Ks also carry results and governance; keep the deal-like ones
             rows.append({"filed": f["filed"], "ticker": t, "form": f["form"], "items": f["items"], "kind": kind,
