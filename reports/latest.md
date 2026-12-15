@@ -1,6 +1,6 @@
 # Compute price report
 
-Generated 2026-12-15 01:50 UTC from `data/`. Prices are USD per GPU-hour, Linux, medians across regions unless stated.
+Generated 2026-12-15 02:51 UTC from `data/`. Prices are USD per GPU-hour, Linux, medians across regions unless stated.
 
 ## 1. Price levels by provider and tier
 
@@ -9,13 +9,13 @@ Azure snapshot 2026-12-15; Nebius spot snapshot 2026-12-15; Nebius on-demand fro
 | GPU | Azure on-demand | Azure 3-yr reserved | Azure spot | Nebius on-demand | Nebius spot | Azure ÷ Nebius on-demand |
 | --- | --- | --- | --- | --- | --- | --- |
 | GB200 | $33.53 | $14.75 | $33.53 |  |  |  |
-| B300 |  |  |  | $9.50 | $6.98 |  |
-| B200 |  |  |  | $8.50 | $4.33 |  |
-| H200 | $13.25 | $6.60 | $13.25 | $5.40 | $2.43 | 2.5x |
-| H100 | $11.06 | $5.44 | $2.45 | $4.50 | $2.30 | 2.5x |
+| B300 |  |  |  | $9.50 | $6.84 |  |
+| B200 |  |  |  | $8.50 | $4.29 |  |
+| H200 | $13.25 | $6.60 | $13.25 | $5.40 | $2.39 | 2.5x |
+| H100 | $11.06 | $5.44 | $2.45 | $4.50 | $2.27 | 2.5x |
 | MI300X | $7.50 | $3.29 | $1.39 |  |  |  |
 | A100 | $4.92 | $1.80 | $0.97 |  |  |  |
-| RTX PRO 6000 |  |  |  |  | $2.38 |  |
+| RTX PRO 6000 |  |  |  |  | $2.41 |  |
 
 ## 2. Spot discount
 
@@ -28,10 +28,10 @@ A spot price close to the on-demand price means the provider has little idle cap
 | Azure | H100 | 22% |
 | Azure | MI300X | 18% |
 | Azure | A100 | 20% |
-| Nebius | B300 | 73% |
-| Nebius | B200 | 51% |
-| Nebius | H200 | 45% |
-| Nebius | H100 | 51% |
+| Nebius | B300 | 72% |
+| Nebius | B200 | 50% |
+| Nebius | H200 | 44% |
+| Nebius | H100 | 50% |
 
 ## 3. Nebius spot prices over time
 
@@ -39,11 +39,11 @@ Hourly average spot price, median across regions.
 
 | GPU | Latest median spot | 7-day change | 30-day change | 30-day low | 30-day high | Regions now (low to high) |
 | --- | --- | --- | --- | --- | --- | --- |
-| B300 | $7.01 | -14% | +136% | $0.99 | $12.59 | 3 ($6.57 to $7.17) |
-| B200 | $4.32 | +43% | +32% | $0.99 | $8.65 | 2 ($3.61 to $5.03) |
-| H200 | $2.45 | +8% | +1% | $0.79 | $5.39 | 4 ($2.26 to $2.50) |
-| H100 | $2.30 | +81% | +2% | $0.79 | $2.37 | 1 ($2.30 to $2.30) |
-| RTX PRO 6000 | $2.38 | +34% | +118% | $0.79 | $5.27 | 3 ($1.38 to $4.73) |
+| B300 | $6.91 | -15% | +133% | $0.99 | $12.59 | 3 ($6.50 to $7.09) |
+| B200 | $4.31 | +36% | +29% | $0.99 | $8.65 | 2 ($3.61 to $5.00) |
+| H200 | $2.41 | +8% | +0% | $0.79 | $5.39 | 4 ($2.28 to $2.46) |
+| H100 | $2.28 | +72% | -4% | $0.79 | $2.37 | 1 ($2.28 to $2.28) |
+| RTX PRO 6000 | $2.41 | +38% | +96% | $0.79 | $5.27 | 3 ($1.38 to $4.69) |
 
 Prices held one fixed rate until 2026-10-08, when market-based spot pricing appears to start. Changes measured across that date mix the old fixed rate with market prices.
 
