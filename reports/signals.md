@@ -1,14 +1,14 @@
 # Trade signals
 
-Generated 2026-12-13 21:43 UTC from `data/`. Status: ok, watch (moving the wrong way) or pending (no data yet). Sources at the end.
+Generated 2026-12-15 01:50 UTC from `data/`. Status: ok, watch (moving the wrong way) or pending (no data yet). Sources at the end.
 
 ## 1. Credit stress: watch
 
 | Spread | Latest | 1 week | 1 month | As of |
 | --- | --- | --- | --- | --- |
-| US high yield | 3.76% | +28bp | +46bp | 2026-12-10 |
-| Single-B | 4.17% | +36bp | +70bp | 2026-12-10 |
-| CCC and lower | 13.81% | +31bp | +50bp | 2026-12-10 |
+| US high yield | 3.80% | +25bp | +50bp | 2026-12-11 |
+| Single-B | 4.21% | +33bp | +74bp | 2026-12-11 |
+| CCC and lower | 13.80% | +22bp | +50bp | 2026-12-11 |
 
 CoreWeave bonds, last logged quote:
 
@@ -23,10 +23,10 @@ CoreWeave bonds, last logged quote:
 
 | Stock | Close | vs NVDA 1w | vs NVDA 1m | vs NVDA 3m | 20d realised vol | Short share of volume (5d) | Short interest (days to cover, change) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NBIS | $84.29 | -9% | -19% | -21% | 149% | 46% | 55.6M on 2026-11-30 (1.7d, +1.7%) |
-| CRWV | $40.75 | -7% | -6% | -13% | 131% | 51% | 97.6M on 2026-11-30 (1.5d, +11.5%) |
-| IREN | $12.06 | -9% | -16% | -31% | 150% | 40% | 129.1M on 2026-11-30 (1.4d, +12.1%) |
-| NVDA | $127.53 | – | – | – | 126% | 30% | 333.7M on 2026-11-30 (1.0d, +9.3%) |
+| NBIS | $84.29 | -9% | -19% | -21% | 149% | 47% | 55.6M on 2026-11-30 (1.7d, +1.7%) |
+| CRWV | $40.75 | -7% | -6% | -13% | 131% | 52% | 97.6M on 2026-11-30 (1.5d, +11.5%) |
+| IREN | $12.06 | -9% | -16% | -31% | 150% | 38% | 129.1M on 2026-11-30 (1.4d, +12.1%) |
+| NVDA | $127.53 | – | – | – | 126% | 31% | 333.7M on 2026-11-30 (1.0d, +9.3%) |
 
 ## 3. Second-source rental prices: pending
 
@@ -34,10 +34,10 @@ Waiting for the free key(s) VAST_API_KEY, RUNPOD_API_KEY (docs/API_KEYS.md).
 
 | GPU | Nebius spot | Nebius on-demand | Vast.ai on-demand | Vast.ai interruptible | RunPod secure | RunPod spot |
 | --- | --- | --- | --- | --- | --- | --- |
-| B300 | $5.29 | $9.50 | – | – | – | – |
-| B200 | $3.67 | $8.50 | – | – | – | – |
-| H200 | $1.86 | $5.40 | – | – | – | – |
-| H100 | $1.27 | $4.50 | – | – | – | – |
+| B300 | $7.07 | $9.50 | – | – | – | – |
+| B200 | $4.31 | $8.50 | – | – | – | – |
+| H200 | $2.45 | $5.40 | – | – | – | – |
+| H100 | $2.30 | $4.50 | – | – | – | – |
 
 ## 4. Demand: pending
 
@@ -56,18 +56,20 @@ Hyperscaler capex, latest quarter and what the latest filing says:
 - TSMC revenue 2026-11: NT$561.9B (-4% m/m, +64% y/y), 3-month average NT$553.6B. [Filing](https://www.sec.gov/Archives/edgar/data/1046179/000104617926000870/tsm-revenue20261210.htm)
 - Micron quarter to 2026-09-03: revenue $54.23B, gross margin 87%.
 - Micron (MU) 756.75, -7% over a month.
-- SK hynix (000660.KS) 1,165,000.00, -9% over a month.
-- Samsung Electronics (005930.KS) 175,900.00, -15% over a month.
+- SK hynix (000660.KS) 1,136,000.00, -7% over a month.
+- Samsung Electronics (005930.KS) 172,800.00, -16% over a month.
 - HBM (TrendForce, 2026-09-29): HBM blended ASP change 121 % year on year for 2027. [Link](https://www.trendforce.com/presscenter/news/20260929-13255.html)
 - HBM (TrendForce, 2026-08-26): HBM contract price change 70 to 140 % year on year for 2027. [Link](https://biz.heraldcorp.com/article/10852833)
 - HBM (Goldman Sachs, 2026-08-26): HBM average selling price 17 $ per GB for 2027. [Link](https://biz.heraldcorp.com/article/10852833)
 
 ## 6. Offtake deal flow: ok
 
-Last 30 days: 1 new agreement(s), 0 terminated or cancelled.
+Last 30 days: 3 new agreement(s), 0 terminated or cancelled.
 
 | Date | Company | What | Counterparties | Source |
 | --- | --- | --- | --- | --- |
+| 2026-12-14 | CRWV | new agreement | CoreWeave | [SEC 8-K item 1.01,2.03,7.01,9.01](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm) |
+| 2026-12-14 | APLD | new agreement | Meta | [SEC 8-K item 1.01,2.03,9.01](https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/form8-k.htm) |
 | 2026-11-24 | APLD | new agreement | – | [SEC 8-K item 1.01,3.02,7.01,9.01](https://www.sec.gov/Archives/edgar/data/1144879/000149315226054002/form8-k.htm) |
 | 2026-11-12 | Nebius | new agreement | AI natives; Databricks, Datadog, Palantir, Snowflake | [Hand-logged](https://startupfortune.com/nebius-shares-fall-as-much-as-16-after-q3-beat-and-a-later-arr-target/) |
 | 2026-11-12 | Nebius | delayed | – | [Hand-logged](https://404kresearch.substack.com/p/nebius-q3-2026-earnings-call) |
@@ -78,8 +80,6 @@ Last 30 days: 1 new agreement(s), 0 terminated or cancelled.
 | 2026-10-22 | NBIS | foreign filer report | Nebius | [SEC 6-K](https://www.sec.gov/Archives/edgar/data/1513845/000110465926117978/tm2628078d1_6k.htm) |
 | 2026-10-19 | Nscale | cancelled | – | [Hand-logged](https://www.techtarget.com/it-infrastructure/news/366652477/Microsofts-Nscale-exit-exposes-103B-AI-contract-pipeline-risk) |
 | 2026-10-16 | CIFR | new agreement | – | [SEC 8-K item 1.01,2.03,3.02,7.01,9.01](https://www.sec.gov/Archives/edgar/data/1819989/000119312526424297/d313847d8k.htm) |
-| 2026-09-22 | CRWV | new agreement | CoreWeave | [SEC 8-K item 1.01,3.02,8.01,9.01](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000432/crwv-20260917.htm) |
-| 2026-09-16 | CoreWeave | new agreement | Not named | [Hand-logged](https://www.businesswire.com/news/home/20260916366150/en/CoreWeave-Continues-to-Contract-New-Compute-Capacity-at-Higher-Prices) |
 
 ## No free source
 
