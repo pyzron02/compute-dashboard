@@ -1,14 +1,14 @@
 # Trade signals
 
-Generated 2026-12-15 02:51 UTC from `data/`. Status: ok, watch (moving the wrong way) or pending (no data yet). Sources at the end.
+Generated 2026-12-16 02:23 UTC from `data/`. Status: ok, watch (moving the wrong way) or pending (no data yet). Sources at the end.
 
 ## 1. Credit stress: watch
 
 | Spread | Latest | 1 week | 1 month | As of |
 | --- | --- | --- | --- | --- |
-| US high yield | 3.80% | +25bp | +50bp | 2026-12-11 |
-| Single-B | 4.21% | +33bp | +74bp | 2026-12-11 |
-| CCC and lower | 13.80% | +22bp | +50bp | 2026-12-11 |
+| US high yield | 3.85% | +22bp | +62bp | 2026-12-14 |
+| Single-B | 4.28% | +29bp | +84bp | 2026-12-14 |
+| CCC and lower | 13.74% | +10bp | +58bp | 2026-12-14 |
 
 CoreWeave bonds, last logged quote:
 
@@ -23,9 +23,9 @@ CoreWeave bonds, last logged quote:
 
 | Stock | Close | vs NVDA 1w | vs NVDA 1m | vs NVDA 3m | 20d realised vol | Short share of volume (5d) | Short interest (days to cover, change) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NBIS | $84.40 | -4% | -3% | -19% | 146% | 47% | 55.6M on 2026-11-30 (1.7d, +1.7%) |
+| NBIS | $84.40 | -4% | -3% | -19% | 146% | 46% | 55.6M on 2026-11-30 (1.7d, +1.7%) |
 | CRWV | $39.55 | -7% | -1% | -11% | 129% | 52% | 97.6M on 2026-11-30 (1.5d, +11.5%) |
-| IREN | $11.54 | -8% | -12% | -32% | 150% | 38% | 129.1M on 2026-11-30 (1.4d, +12.1%) |
+| IREN | $11.54 | -8% | -12% | -32% | 150% | 35% | 129.1M on 2026-11-30 (1.4d, +12.1%) |
 | NVDA | $123.62 | – | – | – | 126% | 31% | 333.7M on 2026-11-30 (1.0d, +9.3%) |
 
 ## 3. Second-source rental prices: pending
@@ -34,10 +34,10 @@ Waiting for the free key(s) VAST_API_KEY, RUNPOD_API_KEY (docs/API_KEYS.md).
 
 | GPU | Nebius spot | Nebius on-demand | Vast.ai on-demand | Vast.ai interruptible | RunPod secure | RunPod spot |
 | --- | --- | --- | --- | --- | --- | --- |
-| B300 | $7.04 | $9.50 | – | – | – | – |
-| B200 | $4.31 | $8.50 | – | – | – | – |
-| H200 | $2.43 | $5.40 | – | – | – | – |
-| H100 | $2.30 | $4.50 | – | – | – | – |
+| B300 | $7.31 | $9.50 | – | – | – | – |
+| B200 | $4.33 | $8.50 | – | – | – | – |
+| H200 | $2.34 | $5.40 | – | – | – | – |
+| H100 | $2.27 | $4.50 | – | – | – | – |
 
 ## 4. Demand: pending
 
@@ -45,19 +45,19 @@ OpenRouter tokens: waiting for the free key OPENROUTER_API_KEY.
 
 Hyperscaler capex, latest quarter and what the latest filing says:
 
-- **MSFT** 2026-09-30: $39.37B (+103% y/y). [10-Q filed 2026-10-28](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm): "The proceeds of these issuances were or will be used for general corporate purposes, which may include, among other things, funding for working capital, capital expenditures, repurchases of capital stock, acquisitions, and repayment of existing debt."
-- **GOOGL** 2026-09-30: $51.35B (+114% y/y). [10-Q filed 2026-10-29](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm): "These proceeds will be used for general corporate purposes, including capital expenditures to scale AI infrastructure and global compute."
+- **MSFT** 2026-09-30: $39.37B (+103% y/y).
+- **GOOGL** 2026-09-30: $51.35B (+114% y/y).
 - **AMZN** 2026-09-30: $77.26B (+120% y/y). [10-Q filed 2026-10-30](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm): "Cash capital expenditures were $34.2 billion and $75.9 billion during Q3 2025 and Q3 2026, and $89.9 billion and $172.2 billion for the nine months ended September 30, 2025 and 2026, which primarily reflect investments in technology infrastructure (the majority of which is to support AWS business growth) and in additional capacity to support our fulfillment network, both of which we expect to increase in 2026."
-- **META** 2026-09-30: $33.94B (+80% y/y). [10-Q filed 2026-10-22](https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm): "These increases were partially offset by $85.82 billion of capital expenditures, which includes purchases of property and equipment and principal payments on finance leases; $12.77 billion of taxes paid related to net share settlement of employee restricted stock unit (RSU) awards; $4.06 billion of payments of dividends and dividend equivalents; and $2.63 billion of cash used in other financing activities."
-- **ORCL** 2026-08-31: $28.5B (+235% y/y). [10-Q filed 2026-09-11](https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm): "We believe that our current cash, cash equivalents and marketable securities balances, together with cash generated from operations and available financing arrangements, will be sufficient to meet our working capital, committed capital expenditures and contractual obligations for at least the next twelve months."
+- **META** 2026-09-30: $33.94B (+80% y/y). [10-Q filed 2026-10-22](https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm): "We anticipate making capital expenditures of approximately $135 billion to $145 billion in 2026 to support our AI efforts and core business."
+- **ORCL** 2026-11-30: $30.82B (+156% y/y). [10-Q filed 2026-12-15](https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm): "We expect our capital expenditures in fiscal 2027 to be higher than fiscal 2026 as we increase our existing data center capacity and establish data centers in new geographic locations in order to meet current and expected customer demand for our cloud offerings."
 
 ## 5. Supply chain: ok
 
 - TSMC revenue 2026-11: NT$561.9B (-4% m/m, +64% y/y), 3-month average NT$553.6B. [Filing](https://www.sec.gov/Archives/edgar/data/1046179/000104617926000870/tsm-revenue20261210.htm)
 - Micron quarter to 2026-09-03: revenue $54.23B, gross margin 87%.
 - Micron (MU) 739.65, -5% over a month.
-- SK hynix (000660.KS) 1,148,000.00, -6% over a month.
-- Samsung Electronics (005930.KS) 172,800.00, -16% over a month.
+- SK hynix (000660.KS) 1,146,000.00, +2% over a month.
+- Samsung Electronics (005930.KS) 169,950.00, -14% over a month.
 - HBM (TrendForce, 2026-09-29): HBM blended ASP change 121 % year on year for 2027. [Link](https://www.trendforce.com/presscenter/news/20260929-13255.html)
 - HBM (TrendForce, 2026-08-26): HBM contract price change 70 to 140 % year on year for 2027. [Link](https://biz.heraldcorp.com/article/10852833)
 - HBM (Goldman Sachs, 2026-08-26): HBM average selling price 17 $ per GB for 2027. [Link](https://biz.heraldcorp.com/article/10852833)
@@ -68,7 +68,7 @@ Last 30 days: 3 new agreement(s), 0 terminated or cancelled.
 
 | Date | Company | What | Counterparties | Source |
 | --- | --- | --- | --- | --- |
-| 2026-12-14 | CRWV | new agreement | CoreWeave | [SEC 8-K item 1.01,2.03,7.01,9.01](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm) |
+| 2026-12-14 | CRWV | new agreement | – | [SEC 8-K item 1.01,2.03,7.01,9.01](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm) |
 | 2026-12-14 | APLD | new agreement | Meta | [SEC 8-K item 1.01,2.03,9.01](https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/form8-k.htm) |
 | 2026-11-24 | APLD | new agreement | – | [SEC 8-K item 1.01,3.02,7.01,9.01](https://www.sec.gov/Archives/edgar/data/1144879/000149315226054002/form8-k.htm) |
 | 2026-11-12 | Nebius | new agreement | AI natives; Databricks, Datadog, Palantir, Snowflake | [Hand-logged](https://startupfortune.com/nebius-shares-fall-as-much-as-16-after-q3-beat-and-a-later-arr-target/) |
@@ -77,7 +77,7 @@ Last 30 days: 3 new agreement(s), 0 terminated or cancelled.
 | 2026-11-04 | WULF | new agreement | Alphabet; Anthropic | [SEC 8-K item 1.01,7.01,8.01,9.01](https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/wulf-20261104.htm) |
 | 2026-11-02 | Applied Digital | at risk | – | [Hand-logged](https://247wallst.com/investing/2026/11/02/applied-digital-slumps-8-as-ceo-says-800-mw-still-needs-financing-nebius-and-coreweave-fall-6/) |
 | 2026-10-23 | WULF | new agreement | – | [SEC 8-K item 1.01,2.03](https://www.sec.gov/Archives/edgar/data/1083301/000162828026067100/wulf-20261023.htm) |
-| 2026-10-22 | NBIS | foreign filer report | Nebius | [SEC 6-K](https://www.sec.gov/Archives/edgar/data/1513845/000110465926117978/tm2628078d1_6k.htm) |
+| 2026-10-22 | NBIS | foreign filer report | – | [SEC 6-K](https://www.sec.gov/Archives/edgar/data/1513845/000110465926117978/tm2628078d1_6k.htm) |
 | 2026-10-19 | Nscale | cancelled | – | [Hand-logged](https://www.techtarget.com/it-infrastructure/news/366652477/Microsofts-Nscale-exit-exposes-103B-AI-contract-pipeline-risk) |
 | 2026-10-16 | CIFR | new agreement | – | [SEC 8-K item 1.01,2.03,3.02,7.01,9.01](https://www.sec.gov/Archives/edgar/data/1819989/000119312526424297/d313847d8k.htm) |
 
