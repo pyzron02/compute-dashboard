@@ -1,6 +1,6 @@
 # API keys for the remaining collectors
 
-All five are free. Each key goes into the repo as a GitHub Actions secret, never into code:
+All six are free. Each key goes into the repo as a GitHub Actions secret, never into code:
 open https://github.com/pyzron02/compute-dashboard/settings/secrets/actions, click
 **New repository secret**, and paste the name and value shown below.
 
@@ -60,6 +60,16 @@ Feeds daily token volumes for the top 50 models (OpenRouter's rankings dataset, 
 3. Add secret `RUNPOD_API_KEY`.
 
 Feeds RunPod secure, community and spot prices, the second marketplace source beside Vast.ai.
+
+## 6. FRED (credit spreads) — about 2 minutes
+
+FRED has refused its CSV download to GitHub Actions since Dec 19, 2026, so the credit spreads need its official API.
+
+1. Sign in or create an account at https://fredaccount.stlouisfed.org (free).
+2. Open **API Keys → Request API Key**, describe the use as "daily dashboard of public credit spreads", and copy the 32-character key.
+3. Add secret `FRED_API_KEY`.
+
+Feeds the high-yield, single-B and CCC spreads in the Trade signals and Perception sections.
 
 ## Check
 

@@ -34,6 +34,7 @@ jobs:
       - name: Fetch market sources (dry run)
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python -m collectors.markets --dry-run
       - name: Fetch trade-signal sources (dry run)
         env:

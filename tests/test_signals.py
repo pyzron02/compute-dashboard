@@ -64,9 +64,15 @@ class SignalAnalysis(unittest.TestCase):
         rows = [{"date": "2026-11-01", "series": "BAMLH0A3HYC", "pct": "9.0"},
                 {"date": "2026-12-08", "series": "BAMLH0A3HYC", "pct": "9.8"},
                 {"date": "2026-12-08", "series": "BAMLH0A0HYM2", "pct": "3.6"}]
-        c = an.credit(rows, [])
+        c = an.credit(rows, [], today=dt.date(2026, 12, 10))
         self.assertEqual(c["status"], "watch")
         self.assertEqual(next(s for s in c["spreads"] if s["series"] == "BAMLH0A3HYC")["chg_1m_bp"], 80)
+
+    def test_credit_stale_when_collection_stops(self):
+        rows = [{"date": "2026-12-16", "series": "BAMLH0A3HYC", "pct": "13.7"}]
+        c = an.credit(rows, [], today=dt.date(2026, 12, 22))
+        self.assertEqual((c["status"], c["stale_since"]), ("stale", "2026-12-16"))
+        self.assertIn("not current", an.markdown({**an.build_signals(__import__("pathlib").Path("/nonexistent")), "credit": c}))
 
     def test_relative_to_nvda(self):
         days = [(dt.date(2026, 9, 1) + dt.timedelta(days=i)).isoformat() for i in range(100)]

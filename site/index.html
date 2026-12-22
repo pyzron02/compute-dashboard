@@ -769,7 +769,7 @@
     const lastBond = C.bonds.filter(b => b.yield_pct != null).sort((a, b) => a.date < b.date ? 1 : -1)[0];
     const neo = PO.rows.filter(r => r.symbol !== 'NVDA');
     const sumRows = [
-      ['Credit stress', C.status, worst ? `${worst.name} spread ${worst.pct.toFixed(2)}%, ${bp(worst.chg_1m_bp)} over a month` +
+      ['Credit stress', C.status, C.stale_since ? `Stale: spread data stopped at ${C.stale_since} (FRED needs the free FRED_API_KEY). Last reading ${worst.name} ${worst.pct.toFixed(2)}%.` : worst ? `${worst.name} spread ${worst.pct.toFixed(2)}%, ${bp(worst.chg_1m_bp)} over a month` +
         (lastBond ? `; CoreWeave ${lastBond.instrument} yield ${lastBond.yield_pct}% (${lastBond.date})` : '') : 'No spread data yet.'],
       ['Positioning', PO.status, neo.map(r => `${r.symbol} ${pp(r.vs_nvda_1m)} vs NVDA over 1m`).join(', ')],
       ['Second-source rental prices', SS.status, SS.waiting_for.length ? `Waiting for free API key(s): ${SS.waiting_for.join(', ')}.` : 'Vast.ai and RunPod prices collected daily.'],
