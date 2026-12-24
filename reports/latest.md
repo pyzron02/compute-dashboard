@@ -1,21 +1,21 @@
 # Compute price report
 
-Generated 2026-12-23 13:51 UTC from `data/`. Prices are USD per GPU-hour, Linux, medians across regions unless stated.
+Generated 2026-12-24 13:57 UTC from `data/`. Prices are USD per GPU-hour, Linux, medians across regions unless stated.
 
 ## 1. Price levels by provider and tier
 
-Azure snapshot 2026-12-23; Nebius spot snapshot 2026-12-23; Nebius on-demand from its pricing page.
+Azure snapshot 2026-12-24; Nebius spot snapshot 2026-12-24; Nebius on-demand from its pricing page.
 
 | GPU | Azure on-demand | Azure 3-yr reserved | Azure spot | Nebius on-demand | Nebius spot | Azure ÷ Nebius on-demand |
 | --- | --- | --- | --- | --- | --- | --- |
 | GB200 | $33.53 | $14.75 | $33.53 |  |  |  |
-| B300 |  |  |  | $9.50 | $8.35 |  |
-| B200 |  |  |  | $8.50 | $5.39 |  |
-| H200 | $13.25 | $6.60 | $13.25 | $5.40 | $2.84 | 2.5x |
-| H100 | $11.06 | $5.44 | $2.45 | $4.50 | $2.11 | 2.5x |
+| B300 |  |  |  | $9.50 | $9.93 |  |
+| B200 |  |  |  | $8.50 | $6.42 |  |
+| H200 | $13.25 | $6.60 | $13.25 | $5.40 | $2.98 | 2.5x |
+| H100 | $11.06 | $5.44 | $2.45 | $4.50 | $2.46 | 2.5x |
 | MI300X | $7.50 | $3.29 | $1.39 |  |  |  |
 | A100 | $4.92 | $1.80 | $0.97 |  |  |  |
-| RTX PRO 6000 |  |  |  |  | $1.57 |  |
+| RTX PRO 6000 |  |  |  |  | $2.25 |  |
 
 ## 2. Spot discount
 
@@ -28,10 +28,10 @@ A spot price close to the on-demand price means the provider has little idle cap
 | Azure | H100 | 22% |
 | Azure | MI300X | 18% |
 | Azure | A100 | 20% |
-| Nebius | B300 | 88% |
-| Nebius | B200 | 63% |
-| Nebius | H200 | 53% |
-| Nebius | H100 | 47% |
+| Nebius | B300 | 105% |
+| Nebius | B200 | 76% |
+| Nebius | H200 | 55% |
+| Nebius | H100 | 55% |
 
 ## 3. Nebius spot prices over time
 
@@ -39,17 +39,17 @@ Hourly average spot price, median across regions.
 
 | GPU | Latest median spot | 7-day change | 30-day change | 30-day low | 30-day high | Regions now (low to high) |
 | --- | --- | --- | --- | --- | --- | --- |
-| B300 | $8.33 | +38% | -17% | $0.99 | $12.59 | 3 ($7.42 to $13.07) |
-| B200 | $5.40 | +26% | +44% | $0.99 | $8.65 | 2 ($5.03 to $5.78) |
-| H200 | $2.84 | +21% | +54% | $0.79 | $5.39 | 4 ($2.22 to $3.04) |
-| H100 | $2.11 | +7% | +6% | $0.79 | $2.37 | 1 ($2.11 to $2.11) |
-| RTX PRO 6000 | $1.59 | -2% | +10% | $0.79 | $5.27 | 3 ($1.44 to $2.72) |
+| B300 | $9.92 | +92% | +93% | $0.99 | $12.59 | 3 ($7.45 to $16.00) |
+| B200 | $6.42 | +45% | +131% | $0.99 | $8.65 | 2 ($5.50 to $7.33) |
+| H200 | $2.99 | +36% | +136% | $0.79 | $5.39 | 4 ($2.84 to $4.54) |
+| H100 | $2.42 | +18% | +56% | $0.79 | $2.42 | 1 ($2.42 to $2.42) |
+| RTX PRO 6000 | $2.25 | +26% | +80% | $0.79 | $5.27 | 3 ($2.25 to $2.62) |
 
 Prices held one fixed rate until 2026-10-08, when market-based spot pricing appears to start. Changes measured across that date mix the old fixed rate with market prices.
 
 ## 4. Azure over time
 
-52 daily snapshot(s) so far. Day-over-day and weekly changes appear once a week of history exists.
+53 daily snapshot(s) so far. Day-over-day and weekly changes appear once a week of history exists.
 
 ## Sources
 
