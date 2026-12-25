@@ -43,6 +43,15 @@ class CollectorParsers(unittest.TestCase):
             rows = col.parse_fred(f"{head},BAMLH0A0HYM2\n2026-11-10,3.05\n2026-11-11,.\n", "BAMLH0A0HYM2")
             self.assertEqual(rows, [{"date": "2026-11-10", "series": "BAMLH0A0HYM2", "pct": 3.05}])
 
+    def test_fred_api_json(self):
+        payload = {"observations": [{"date": "2026-12-18", "value": "13.81"}, {"date": "2026-12-19", "value": "."}]}
+        self.assertEqual(col.parse_fred_api(payload, "BAMLH0A3HYC"),
+                         [{"date": "2026-12-18", "series": "BAMLH0A3HYC", "pct": 13.81}])
+
+    def test_redact_hides_keys(self):
+        url = "https://api.stlouisfed.org/fred/series/observations?series_id=X&api_key=abc123&file_type=json"
+        self.assertEqual(col.redact(url), "https://api.stlouisfed.org/fred/series/observations?series_id=X&api_key=***&file_type=json")
+
     def test_finra(self):
         text = "Date|Symbol|ShortVolume|ShortExemptVolume|TotalVolume|Market\n" \
                "20261113|NBIS|4000000|1000|9000000|B,Q,N\n20261113|AAPL|1|0|2|Q\n9999"

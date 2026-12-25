@@ -52,7 +52,10 @@ def by_key(rows, key, value, date="date"):
 
 # --- 1. Credit -------------------------------------------------------------------------------
 
-def credit(spread_rows, quotes):
+STALE_DAYS = 5   # spreads publish every business day; older than this means collection has stopped
+
+
+def credit(spread_rows, quotes, today=None):
     series = by_key(spread_rows, "series", "pct")
     spreads = []
     for sid, name in SPREAD_NAMES.items():
@@ -72,10 +75,14 @@ def credit(spread_rows, quotes):
              for q in sorted(latest.values(), key=lambda q: q["instrument"])]
     # Judge on the riskiest bucket collected so far: CCC, then single-B, then the whole index.
     worst = next((x for sid in ("BAMLH0A3HYC", "BAMLH0A2HYB", "BAMLH0A0HYM2") for x in spreads if x["series"] == sid), None)
-    status = "pending"
+    status, stale_since = "pending", None
     if worst:
         status = "watch" if (worst["chg_1m_bp"] or 0) >= SPREAD_WATCH_BP else "ok"
-    return {"status": status, "spreads": spreads, "bonds": bonds,
+        age = ((today or dt.date.today()) - dt.date.fromisoformat(worst["date"])).days
+        if age > STALE_DAYS:
+            # A frozen series would keep showing its last reading as if current.
+            status, stale_since = "stale", worst["date"]
+    return {"status": status, "stale_since": stale_since, "spreads": spreads, "bonds": bonds,
             "quote_history": [{**q, "price": _f(q["price"]), "yield_pct": _f(q["yield_pct"])} for q in quotes]}
 
 
@@ -378,7 +385,11 @@ def markdown(s):
            f"Generated {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC from `data/`. Status: ok, watch (moving the wrong way) "
            "or pending (no data yet). Sources at the end.", ""]
     c = s["credit"]
-    out += [f"## 1. Credit stress: {c['status']}", "", "| Spread | Latest | 1 week | 1 month | As of |", "| --- | --- | --- | --- | --- |"]
+    out += [f"## 1. Credit stress: {c['status']}", ""]
+    if c.get("stale_since"):
+        out += [f"Spread data stopped at {c['stale_since']}; the readings below are not current. FRED needs the free "
+                "FRED_API_KEY secret (docs/API_KEYS.md).", ""]
+    out += [ "| Spread | Latest | 1 week | 1 month | As of |", "| --- | --- | --- | --- | --- |"]
     out += [f"| {x['name']} | {x['pct']:.2f}% | {_bp(x['chg_1w_bp'])} | {_bp(x['chg_1m_bp'])} | {x['date']} |" for x in c["spreads"]]
     if c["bonds"]:
         out += ["", "CoreWeave bonds, last logged quote:", "", "| Note | Date | Price | Yield | Source |", "| --- | --- | --- | --- | --- |"]

@@ -9,7 +9,7 @@ Sources and outputs:
       hyperscaler capex (MSFT, GOOGL, AMZN, META, ORCL) and the neocloud funding stack
       (CRWV, APLD, IREN): debt, cash, deferred revenue, interest expense, operating income
   SEC EDGAR TSMC 6-K monthly revenue reports (no key) -> data/tidy/tsmc_revenue.csv
-  FRED fredgraph CSV (no key)            -> data/tidy/credit_spread.csv
+  FRED API (free FRED_API_KEY; fredgraph CSV without one) -> data/tidy/credit_spread.csv
       ICE BofA US High Yield option-adjusted spreads: index, single-B, CCC & lower
   FINRA Reg SHO daily short volume (no key) -> data/tidy/short_volume.csv
   GDELT DOC 2.0 timeline (no key; covers a rolling 3 months, so history is kept by appending) -> data/tidy/news_attention.csv
@@ -83,6 +83,11 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
           "September", "October", "November", "December"]
 
 
+def redact(url):
+    """Hide key parameters so a failing URL can be logged on a public Actions run."""
+    return re.sub(r"(api_key|apikey|key|token)=[^&]+", r"\1=***", url, flags=re.I)
+
+
 class ProviderRefused(Exception):
     """The source answered, but with a refusal or throttle page instead of data."""
 
@@ -108,7 +113,7 @@ def fetch(url, ua=WEB_UA, timeout=60, retries=3):
             if body[:2] == b"\x1f\x8b":
                 body = gzip.decompress(body)
             text = re.sub(r"<[^>]+>|\s+", " ", body.decode("utf-8", "replace"))[:300]
-            print(f"HTTP {e.code} from {url}: {text}", file=sys.stderr)
+            print(f"HTTP {e.code} from {redact(url)}: {text}", file=sys.stderr)
             raise
 
 
@@ -251,14 +256,38 @@ def parse_fred(text, series):
     return rows
 
 
+def parse_fred_api(payload, series):
+    """Rows from the FRED API's series/observations JSON; "." marks a day with no value."""
+    rows = []
+    for o in payload.get("observations", []):
+        v = o.get("value")
+        if re.match(r"\d{4}-\d{2}-\d{2}$", o.get("date", "")) and v not in (None, "", "."):
+            rows.append({"date": o["date"], "series": series, "pct": float(v)})
+    return rows
+
+
 def collect_fred(data_dir, dry_run=False, series=FRED_SERIES):
+    """FRED's official API when FRED_API_KEY is set (free key). FRED has refused its fredgraph.csv
+    download to GitHub Actions since 2026-12-19 (HTTP 403 from its CDN), so without a key this
+    tries that download once and reports the missing key if it is refused."""
     start = (dt.date.today() - dt.timedelta(days=730)).isoformat()
+    api_key = os.environ.get("FRED_API_KEY", "").strip()
     rows = []
     for i, s in enumerate(series):
         if i:
             time.sleep(1)
-        rows += parse_fred(fetch(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}&cosd={start}"), s)
-    print(f"fred: {len(rows)} rows")
+        if api_key:
+            q = urllib.parse.urlencode({"series_id": s, "api_key": api_key, "file_type": "json", "observation_start": start})
+            rows += parse_fred_api(json.loads(fetch(f"https://api.stlouisfed.org/fred/series/observations?{q}")), s)
+            continue
+        try:
+            rows += parse_fred(fetch(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}&cosd={start}"), s)
+        except urllib.error.HTTPError as e:
+            if e.code == 403:
+                raise ProviderRefused("fred: CSV download refused (HTTP 403); set the free FRED_API_KEY secret "
+                                      "to use FRED's API (docs/API_KEYS.md)")
+            raise
+    print(f"fred: {len(rows)} rows ({'API' if api_key else 'CSV download'})")
     if not rows:
         raise RuntimeError("no FRED rows")
     if not dry_run:

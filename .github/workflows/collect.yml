@@ -50,6 +50,7 @@ jobs:
         continue-on-error: true
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python -m collectors.markets
       # Keyed sources (Vast.ai, RunPod, OpenRouter) skip quietly until their secret exists.
       - name: Trade signals (FINRA short interest, Vast.ai, RunPod, OpenRouter, SEC capex text and deal filings)

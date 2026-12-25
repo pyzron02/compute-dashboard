@@ -84,7 +84,7 @@ dashboard's Facts, Speculation and Perception sections. Free sources only:
 | Hyperscaler capex; CoreWeave, Applied Digital and IREN funding stack | SEC EDGAR XBRL company facts | Automatic, daily |
 | Nebius funding stack | Nebius results (6-K, no quarterly XBRL) | `data/manual/funding_manual.csv` |
 | TSMC monthly revenue | TSMC monthly revenue 6-Ks on EDGAR, 2026 history from TSMC IR | Automatic + `data/manual/tsmc_revenue_seed.csv` |
-| High-yield credit spread | FRED, ICE BofA US HY OAS | Automatic, daily |
+| High-yield credit spread | FRED API, ICE BofA US HY OAS (free `FRED_API_KEY`) | Automatic, daily |
 | Short share of volume | FINRA Reg SHO daily files | Automatic, daily |
 | News attention | GDELT DOC 2.0 API | Automatic, daily |
 | Share prices (shown only as an index) | Yahoo Finance public chart endpoint | Automatic, daily |
@@ -103,7 +103,7 @@ the dashboard's Trade signals section and in `reports/signals.md`, which the dai
 
 | Signal | What is collected | Source | Key |
 | --- | --- | --- | --- |
-| Credit stress | High-yield, single-B and CCC spreads; CoreWeave bond quotes | FRED; news quoting TRACE/Tradeweb (`data/manual/credit_quotes.csv`) | none |
+| Credit stress | High-yield, single-B and CCC spreads; CoreWeave bond quotes | FRED API; news quoting TRACE/Tradeweb (`data/manual/credit_quotes.csv`) | `FRED_API_KEY` |
 | Positioning | Short interest (twice monthly), short share of volume, 20-day realised volatility, NBIS/CRWV/IREN against NVDA | FINRA; Yahoo closes | none |
 | Second-source rental prices | Vast.ai and RunPod H100/H200/B200/B300 prices beside Nebius spot | Vast.ai, RunPod APIs | `VAST_API_KEY`, `RUNPOD_API_KEY` |
 | Demand | OpenRouter daily tokens (CC BY 4.0); capex sentences from the latest hyperscaler 10-Q/10-K | OpenRouter; SEC EDGAR | `OPENROUTER_API_KEY`; none |
