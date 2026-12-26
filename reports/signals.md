@@ -1,6 +1,6 @@
 # Trade signals
 
-Generated 2026-12-25 13:51 UTC from `data/`. Status: ok, watch (moving the wrong way) or pending (no data yet). Sources at the end.
+Generated 2026-12-26 13:07 UTC from `data/`. Status: ok, watch (moving the wrong way) or pending (no data yet). Sources at the end.
 
 ## 1. Credit stress: ok
 
@@ -34,10 +34,10 @@ Waiting for the free key(s) VAST_API_KEY, RUNPOD_API_KEY (docs/API_KEYS.md).
 
 | GPU | Nebius spot | Nebius on-demand | Vast.ai on-demand | Vast.ai interruptible | RunPod secure | RunPod spot |
 | --- | --- | --- | --- | --- | --- | --- |
-| B300 | $7.88 | $9.50 | – | – | – | – |
-| B200 | $6.02 | $8.50 | – | – | – | – |
-| H200 | $2.83 | $5.40 | – | – | – | – |
-| H100 | $2.16 | $4.50 | – | – | – | – |
+| B300 | $8.97 | $9.50 | – | – | – | – |
+| B200 | $6.20 | $8.50 | – | – | – | – |
+| H200 | $2.89 | $5.40 | – | – | – | – |
+| H100 | $1.25 | $4.50 | – | – | – | – |
 
 ## 4. Demand: pending
 
