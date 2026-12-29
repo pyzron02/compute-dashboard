@@ -1,6 +1,6 @@
 # Trade signals
 
-Generated 2026-12-28 17:19 UTC from `data/`. Status: ok, watch (moving the wrong way) or pending (no data yet). Sources at the end.
+Generated 2026-12-29 15:03 UTC from `data/`. Status: ok, watch (moving the wrong way) or pending (no data yet). Sources at the end.
 
 ## 1. Credit stress: ok
 
@@ -23,10 +23,10 @@ CoreWeave bonds, last logged quote:
 
 | Stock | Close | vs NVDA 1w | vs NVDA 1m | vs NVDA 3m | 20d realised vol | Short share of volume (5d) | Short interest (days to cover, change) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NBIS | $91.50 | -7% | +9% | -22% | 113% | 46% | 57.6M on 2026-12-15 (2.5d, +3.4%) |
-| CRWV | $56.46 | +4% | +35% | +5% | 106% | 49% | 101.5M on 2026-12-15 (2.1d, +4.0%) |
-| IREN | $13.49 | +1% | +6% | -29% | 109% | 31% | 132.0M on 2026-12-15 (1.9d, +2.2%) |
-| NVDA | $140.42 | – | – | – | 69% | 35% | 368.3M on 2026-12-15 (1.4d, +10.4%) |
+| NBIS | $94.44 | -3% | +12% | -22% | 110% | 47% | 57.6M on 2026-12-15 (2.5d, +3.4%) |
+| CRWV | $58.94 | +8% | +39% | +6% | 102% | 46% | 101.5M on 2026-12-15 (2.1d, +4.0%) |
+| IREN | $14.52 | +13% | +13% | -27% | 105% | 32% | 132.0M on 2026-12-15 (1.9d, +2.2%) |
+| NVDA | $141.50 | – | – | – | 69% | 34% | 368.3M on 2026-12-15 (1.4d, +10.4%) |
 
 ## 3. Second-source rental prices: pending
 
@@ -34,10 +34,10 @@ Waiting for the free key(s) VAST_API_KEY, RUNPOD_API_KEY (docs/API_KEYS.md).
 
 | GPU | Nebius spot | Nebius on-demand | Vast.ai on-demand | Vast.ai interruptible | RunPod secure | RunPod spot |
 | --- | --- | --- | --- | --- | --- | --- |
-| B300 | $10.87 | $9.50 | – | – | – | – |
-| B200 | $5.50 | $8.50 | – | – | – | – |
-| H200 | $3.00 | $5.40 | – | – | – | – |
-| H100 | $1.36 | $4.50 | – | – | – | – |
+| B300 | $7.90 | $9.50 | – | – | – | – |
+| B200 | $5.51 | $8.50 | – | – | – | – |
+| H200 | $2.98 | $5.40 | – | – | – | – |
+| H100 | $2.13 | $4.50 | – | – | – | – |
 
 ## 4. Demand: pending
 
@@ -55,19 +55,20 @@ Hyperscaler capex, latest quarter and what the latest filing says:
 
 - TSMC revenue 2026-11: NT$561.9B (-4% m/m, +64% y/y), 3-month average NT$553.6B. [Filing](https://www.sec.gov/Archives/edgar/data/1046179/000104617926000870/tsm-revenue20261210.htm)
 - Micron quarter to 2026-12-03: revenue $63.61B, gross margin 87%.
-- Micron (MU) 739.68, +14% over a month.
-- SK hynix (000660.KS) 1,178,000.00, +2% over a month.
-- Samsung Electronics (005930.KS) 183,700.00, -3% over a month.
+- Micron (MU) 731.90, +13% over a month.
+- SK hynix (000660.KS) 1,134,000.00, +2% over a month.
+- Samsung Electronics (005930.KS) 178,700.00, -0% over a month.
 - HBM (TrendForce, 2026-09-29): HBM blended ASP change 121 % year on year for 2027. [Link](https://www.trendforce.com/presscenter/news/20260929-13255.html)
 - HBM (TrendForce, 2026-08-26): HBM contract price change 70 to 140 % year on year for 2027. [Link](https://biz.heraldcorp.com/article/10852833)
 - HBM (Goldman Sachs, 2026-08-26): HBM average selling price 17 $ per GB for 2027. [Link](https://biz.heraldcorp.com/article/10852833)
 
 ## 6. Offtake deal flow: ok
 
-Last 30 days: 2 new agreement(s), 0 terminated or cancelled.
+Last 30 days: 3 new agreement(s), 0 terminated or cancelled.
 
 | Date | Company | What | Counterparties | Source |
 | --- | --- | --- | --- | --- |
+| 2026-12-28 | WULF | new agreement | – | [SEC 8-K item 1.01,2.03,9.01](https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm) |
 | 2026-12-14 | CRWV | new agreement | – | [SEC 8-K item 1.01,2.03,7.01,9.01](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm) |
 | 2026-12-14 | APLD | new agreement | Meta | [SEC 8-K item 1.01,2.03,9.01](https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/form8-k.htm) |
 | 2026-11-24 | APLD | new agreement | – | [SEC 8-K item 1.01,3.02,7.01,9.01](https://www.sec.gov/Archives/edgar/data/1144879/000149315226054002/form8-k.htm) |
@@ -79,7 +80,6 @@ Last 30 days: 2 new agreement(s), 0 terminated or cancelled.
 | 2026-10-23 | WULF | new agreement | – | [SEC 8-K item 1.01,2.03](https://www.sec.gov/Archives/edgar/data/1083301/000162828026067100/wulf-20261023.htm) |
 | 2026-10-22 | NBIS | foreign filer report | – | [SEC 6-K](https://www.sec.gov/Archives/edgar/data/1513845/000110465926117978/tm2628078d1_6k.htm) |
 | 2026-10-19 | Nscale | cancelled | – | [Hand-logged](https://www.techtarget.com/it-infrastructure/news/366652477/Microsofts-Nscale-exit-exposes-103B-AI-contract-pipeline-risk) |
-| 2026-10-16 | CIFR | new agreement | – | [SEC 8-K item 1.01,2.03,3.02,7.01,9.01](https://www.sec.gov/Archives/edgar/data/1819989/000119312526424297/d313847d8k.htm) |
 
 ## No free source
 
