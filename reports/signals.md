@@ -1,14 +1,14 @@
 # Trade signals
 
-Generated 2026-12-29 15:03 UTC from `data/`. Status: ok, watch (moving the wrong way) or pending (no data yet). Sources at the end.
+Generated 2026-12-30 14:25 UTC from `data/`. Status: ok, watch (moving the wrong way) or pending (no data yet). Sources at the end.
 
 ## 1. Credit stress: ok
 
 | Spread | Latest | 1 week | 1 month | As of |
 | --- | --- | --- | --- | --- |
-| US high yield | 3.53% | -18bp | -19bp | 2026-12-24 |
-| Single-B | 3.94% | -22bp | -11bp | 2026-12-24 |
-| CCC and lower | 13.36% | -18bp | -69bp | 2026-12-24 |
+| US high yield | 3.52% | -5bp | -16bp | 2026-12-28 |
+| Single-B | 3.93% | -6bp | -11bp | 2026-12-28 |
+| CCC and lower | 13.39% | -3bp | -70bp | 2026-12-28 |
 
 CoreWeave bonds, last logged quote:
 
@@ -23,10 +23,10 @@ CoreWeave bonds, last logged quote:
 
 | Stock | Close | vs NVDA 1w | vs NVDA 1m | vs NVDA 3m | 20d realised vol | Short share of volume (5d) | Short interest (days to cover, change) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NBIS | $94.44 | -3% | +12% | -22% | 110% | 47% | 57.6M on 2026-12-15 (2.5d, +3.4%) |
-| CRWV | $58.94 | +8% | +39% | +6% | 102% | 46% | 101.5M on 2026-12-15 (2.1d, +4.0%) |
-| IREN | $14.52 | +13% | +13% | -27% | 105% | 32% | 132.0M on 2026-12-15 (1.9d, +2.2%) |
-| NVDA | $141.50 | – | – | – | 69% | 34% | 368.3M on 2026-12-15 (1.4d, +10.4%) |
+| NBIS | $91.11 | -6% | +9% | -23% | 110% | 46% | 57.6M on 2026-12-15 (2.5d, +3.4%) |
+| CRWV | $56.46 | +4% | +35% | +4% | 103% | 45% | 101.5M on 2026-12-15 (2.1d, +4.0%) |
+| IREN | $14.12 | +11% | +11% | -28% | 104% | 32% | 132.0M on 2026-12-15 (1.9d, +2.2%) |
+| NVDA | $140.11 | – | – | – | 69% | 32% | 368.3M on 2026-12-15 (1.4d, +10.4%) |
 
 ## 3. Second-source rental prices: pending
 
@@ -34,10 +34,10 @@ Waiting for the free key(s) VAST_API_KEY, RUNPOD_API_KEY (docs/API_KEYS.md).
 
 | GPU | Nebius spot | Nebius on-demand | Vast.ai on-demand | Vast.ai interruptible | RunPod secure | RunPod spot |
 | --- | --- | --- | --- | --- | --- | --- |
-| B300 | $7.90 | $9.50 | – | – | – | – |
-| B200 | $5.51 | $8.50 | – | – | – | – |
-| H200 | $2.98 | $5.40 | – | – | – | – |
-| H100 | $2.13 | $4.50 | – | – | – | – |
+| B300 | $6.84 | $9.50 | – | – | – | – |
+| B200 | $5.12 | $8.50 | – | – | – | – |
+| H200 | $3.00 | $5.40 | – | – | – | – |
+| H100 | $2.05 | $4.50 | – | – | – | – |
 
 ## 4. Demand: pending
 
@@ -55,9 +55,9 @@ Hyperscaler capex, latest quarter and what the latest filing says:
 
 - TSMC revenue 2026-11: NT$561.9B (-4% m/m, +64% y/y), 3-month average NT$553.6B. [Filing](https://www.sec.gov/Archives/edgar/data/1046179/000104617926000870/tsm-revenue20261210.htm)
 - Micron quarter to 2026-12-03: revenue $63.61B, gross margin 87%.
-- Micron (MU) 731.90, +13% over a month.
-- SK hynix (000660.KS) 1,134,000.00, +2% over a month.
-- Samsung Electronics (005930.KS) 178,700.00, -0% over a month.
+- Micron (MU) 712.35, +10% over a month.
+- SK hynix (000660.KS) 1,124,000.00, -9% over a month.
+- Samsung Electronics (005930.KS) 176,100.00, -8% over a month.
 - HBM (TrendForce, 2026-09-29): HBM blended ASP change 121 % year on year for 2027. [Link](https://www.trendforce.com/presscenter/news/20260929-13255.html)
 - HBM (TrendForce, 2026-08-26): HBM contract price change 70 to 140 % year on year for 2027. [Link](https://biz.heraldcorp.com/article/10852833)
 - HBM (Goldman Sachs, 2026-08-26): HBM average selling price 17 $ per GB for 2027. [Link](https://biz.heraldcorp.com/article/10852833)
